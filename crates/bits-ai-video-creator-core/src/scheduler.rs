@@ -327,10 +327,18 @@ mod tests {
             .unwrap();
     }
 
+    fn assert_next_run_after(schedule: &Schedule, reference: DateTime<Utc>) {
+        let next_run_at = DateTime::parse_from_rfc3339(schedule.next_run_at.as_deref().unwrap())
+            .unwrap()
+            .with_timezone(&Utc);
+        assert!(next_run_at > reference);
+    }
+
     #[test]
     fn queues_a_due_schedule_and_advances_it() {
         let (db, scheduler, _wake, workflow_id) = setup("*/5 * * * * *");
         set_due(&db, &workflow_id, Utc::now() - ChronoDuration::seconds(2));
+        let tick_started_at = Utc::now();
         let tick = scheduler.tick().unwrap();
         assert_eq!(tick.queued, 1);
         assert_eq!(tick.missed, 0);
@@ -339,7 +347,7 @@ mod tests {
         assert_eq!(runs[0].trigger, "schedule");
         assert_eq!(runs[0].status, "queued");
         let schedule = db.get_schedule(&workflow_id).unwrap().unwrap();
-        assert!(schedule.next_run_at.as_deref().unwrap() > now_rfc3339().as_str());
+        assert_next_run_after(&schedule, tick_started_at);
         assert!(schedule.last_run_at.is_some());
         assert!(db.due_schedules(&now_rfc3339()).unwrap().is_empty());
     }
@@ -348,6 +356,7 @@ mod tests {
     fn old_due_schedules_are_recorded_as_missed_not_executed() {
         let (db, scheduler, _wake, workflow_id) = setup("*/5 * * * * *");
         set_due(&db, &workflow_id, Utc::now() - ChronoDuration::hours(1));
+        let tick_started_at = Utc::now();
         let tick = scheduler.tick().unwrap();
         assert_eq!(tick.missed, 1);
         assert_eq!(tick.queued, 0);
@@ -356,7 +365,7 @@ mod tests {
         assert_eq!(runs[0].status, "missed");
         let schedule = db.get_schedule(&workflow_id).unwrap().unwrap();
         assert!(schedule.missed_count > 0);
-        assert!(schedule.next_run_at.as_deref().unwrap() > now_rfc3339().as_str());
+        assert_next_run_after(&schedule, tick_started_at);
     }
 
     #[test]
@@ -364,11 +373,12 @@ mod tests {
         let (db, scheduler, _wake, workflow_id) = setup("*/5 * * * * *");
         db.set_workflow_enabled(&workflow_id, false).unwrap();
         set_due(&db, &workflow_id, Utc::now() - ChronoDuration::seconds(1));
+        let tick_started_at = Utc::now();
         let tick = scheduler.tick().unwrap();
         assert_eq!(tick.skipped, 1);
         assert_eq!(db.list_runs(&Default::default()).unwrap().len(), 0);
         let schedule = db.get_schedule(&workflow_id).unwrap().unwrap();
-        assert!(schedule.next_run_at.as_deref().unwrap() > now_rfc3339().as_str());
+        assert_next_run_after(&schedule, tick_started_at);
     }
 
     #[test]
