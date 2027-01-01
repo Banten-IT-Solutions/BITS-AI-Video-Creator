@@ -52,7 +52,15 @@ tag exists and that the checked-out commit matches it before building anything.
 ## Local dry run
 
 ```bash
-GITHUB_TOKEN=... npm run release:dry
+npm install --no-save --no-package-lock --no-audit --no-fund \
+  semantic-release@25.0.9 \
+  @semantic-release/changelog@7.0.0 \
+  @semantic-release/commit-analyzer@13.0.1 \
+  @semantic-release/exec@7.1.0 \
+  @semantic-release/git@11.0.1 \
+  @semantic-release/github@12.0.11 \
+  @semantic-release/release-notes-generator@14.1.1
+GITHUB_TOKEN=... ./node_modules/.bin/semantic-release --dry-run
 ```
 
 The dry run computes the next version and prints the release notes without writing files, committing,
@@ -85,7 +93,9 @@ follow Conventional Commits from that tag.
 
 ## Dependency advisory note
 
-`semantic-release` depends on `@semantic-release/npm`, which bundles the `npm` library and its
-`ip-address` 10.7.2 dependency. `npm audit` reports a moderate advisory for that bundled copy. The
-npm plugin is not part of this project's release configuration, the dependency is development-only,
-and it is not shipped in the application. CI audits fail on high and critical advisories.
+`semantic-release` depends on `@semantic-release/npm`, which bundles the `npm` library (and vulnerable
+transitive copies of `tar`, `promzard`, and `init-package-json`), even though the npm plugin is not
+used in this project's `.releaserc.json`. To keep `npm audit --audit-level=high` strict and clean in
+CI and releases, `semantic-release` and its plugins are installed ephemerally in
+`.github/workflows/semantic-release.yml` with `--no-save --no-package-lock` instead of root
+`devDependencies`.
