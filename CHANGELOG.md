@@ -3,6 +3,13 @@
 All notable changes to BITS AI Video Creator are documented here. The format follows Keep a Changelog
 and the project uses semantic versioning.
 
+## [1.1.1](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/compare/1.1.0...1.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* align Tauri deps, fix scheduler timing, and isolate semantic-release ([#18](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/issues/18)) ([227df29](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/commit/227df29432e50192144519a495e64986295781ae))
+
 # [1.1.0](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/compare/1.0.0...1.1.0) (2026-11-02)
 
 

@@ -320,7 +320,7 @@ dependencies = [
 
 [[package]]
 name = "bits-ai-video-creator"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "android-native-keyring-store",
  "bits-ai-video-creator-core",
@@ -342,7 +342,7 @@ dependencies = [
 
 [[package]]
 name = "bits-ai-video-creator-core"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
