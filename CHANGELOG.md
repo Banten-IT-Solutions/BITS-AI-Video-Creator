@@ -3,6 +3,8 @@
 All notable changes to BITS AI Video Creator are documented here. The format follows Keep a Changelog
 and the project uses semantic versioning.
 
+## [1.1.3](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/compare/1.1.2...1.1.3) (2027-01-01)
+
 ## [1.1.2](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/compare/1.1.1...1.1.2) (2027-01-01)
 
 ## [1.1.1](https://github.com/Banten-IT-Solutions/BITS-AI-Video-Creator/compare/1.1.0...1.1.1) (2027-01-01)
